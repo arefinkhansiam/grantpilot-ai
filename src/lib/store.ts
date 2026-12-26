@@ -1,12 +1,17 @@
 import { cookies } from "next/headers";
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createDemoSeed } from "./demo-seed";
 import { isValidRole, ROLES } from "./rbac";
 import { AuditEvent, RoleId, WorkspaceData } from "./types";
 
-const DATA_ROOT = path.join(process.cwd(), ".data", "sessions");
+const DATA_ROOT = path.join(
+  process.env.VERCEL ? os.tmpdir() : process.cwd(),
+  ".data",
+  "sessions"
+);
 export const SESSION_COOKIE_NAME = "gp_session_id";
 export const ROLE_COOKIE_NAME = "gp_demo_role";
 
